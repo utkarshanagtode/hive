@@ -111,6 +111,12 @@ PYTHONPATH=core:exports python -m agent_name COMMAND
 
 ### Example: Support Ticket Agent
 
+
+>[!IMPORTANT]
+>**Note on `exports/` directory:** The referenced examples are currently being moved. If you encounter a `ModuleNotFoundError`, please check the [Issues](https://github.com/adenhq/hive/issues) for the latest directory structure updates.
+
+#### **For Mac / Linux**
+
 ```bash
 # Validate agent structure
 PYTHONPATH=core:exports python -m support_ticket_agent validate
@@ -128,6 +134,17 @@ PYTHONPATH=core:exports python -m support_ticket_agent run --input '{
 # Run in mock mode (no LLM calls)
 PYTHONPATH=core:exports python -m support_ticket_agent run --mock --input '{...}'
 ```
+
+#### **For Windows**
+# Validate agent structure
+set PYTHONPATH=core;exports && python -m support_ticket_agent validate
+
+# Show agent information
+set PYTHONPATH=core;exports && python -m support_ticket_agent info
+
+# Run agent with input (Note: quotes must be escaped with \)
+set PYTHONPATH=core;exports && python -m support_ticket_agent run --input "{\"ticket_id\": \"123\"}"
+
 
 ### Example: Other Agents
 
